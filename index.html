@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Everything ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body, html { margin: 0; padding: 0; height: 100%; font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%); overflow: hidden; color: #4a0e0e; }
+
+        .cursor-heart { position: absolute; pointer-events: none; font-size: 20px; animation: fall 1.2s linear forwards; z-index: 9999; }
+        @keyframes fall { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(40px) scale(0); opacity: 0; } }
+
+        .page { display: none; height: 100vh; width: 100%; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+        .active { display: flex; animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .card { background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 25px; padding: 25px 15px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); width: 95%; max-width: 400px; border: 1px solid rgba(255, 255, 255, 0.3); max-height: 85vh; display: flex; flex-direction: column; }
+
+        h1 { font-family: 'Dancing Script', cursive; color: #d81b60; font-size: 2rem; margin: 5px 0; }
+        
+        .reasons-box { 
+            overflow-y: auto; 
+            margin: 15px 0; 
+            padding-right: 10px;
+            text-align: left;
+            flex-grow: 1;
+        }
+        .reasons-box::-webkit-scrollbar { width: 5px; }
+        .reasons-box::-webkit-scrollbar-thumb { background: #ff477e; border-radius: 10px; }
+
+        .list-item { background: rgba(255,255,255,0.4); margin: 8px 0; padding: 10px; border-radius: 12px; font-size: 0.85rem; border-left: 4px solid #ff477e; }
+
+        button { padding: 12px 25px; border-radius: 50px; border: none; background: #ff477e; color: white; font-weight: 600; cursor: pointer; margin-top: 10px; flex-shrink: 0; }
+        input { width: 100%; padding: 12px; border-radius: 12px; border: none; outline: none; text-align: center; margin-bottom: 10px; }
+        
+        #noBtn { position: absolute; background: #888; transition: 0.1s ease; z-index: 1000; }
+    </style>
+</head>
+<body onclick="spawnHeart(event); tryPlayMusic();">
+
+    <!-- Music with ID and Preload -->
+    <audio id="bgMusic" loop preload="auto">
+    <source src="https://cs1.mp3.pm/download/205694078/Z0d2ZnE3bE5aMko4UmpGUlBRUE90RTgyZmdqbm9qKy9nM2JRR3JJYytIbzBIZVJyU2F4Mk0zWHpOcUd4eVQ3TGkxRDNQRmFoZURMOFVUSngzVllQSWh3RE9vWVU5blZ0dXlOQ0thMWlWM2pDYzdtejFHdHNCQ1Rlb0hFaHdsSWo/Edd_Sheeran_-_Perfect_(mp3.pm).mp3" type="audio/mpeg">
+</audio>
+
+    <!-- Page 1: Lock -->
+    <div id="page1" class="page active">
+        <div class="card">
+            <h1>🔐 Hey Cutiee..!</h1>
+            <p>I have something for u. Enter the code.</p>
+            <input type="tel" id="passInput" placeholder="hint: ur birthdate😜">
+            <button onclick="checkPass()">Unlock</button>
+        </div>
+    </div>
+
+    <!-- Page 2: Confession -->
+    <div id="page2" class="page">
+        <div class="card">
+            <h1>✍️ Mere Dil Se...</h1>
+            <p id="typewriter" style="min-height: 100px;"></p>
+            <button id="nextBtn2" style="display:none;" onclick="nextPage(3)">Next page😋 ❤️</button>
+        </div>
+    </div>
+
+    <!-- Page 3: Our Journey -->
+    <div id="page3" class="page">
+        <div class="card">
+            <h1>🛤️ our lifes </h1>
+            <p>Jab se aap saath ho ngl har raasta asaan lagta hai aapke bina meri life adhuri hai. aap ho toh main hoon🫂✨.</p>
+            <button onclick="nextPage(4)">Wait, Ek cheez dikhani hai...</button>
+        </div>
+    </div>
+
+    <!-- Page 4: 50 Reasons -->
+    <div id="page4" class="page">
+        <div class="card">
+            <h1>Reasons Why I Love You ❤️</h1>
+            <div class="reasons-box" id="reasonsContainer"></div>
+            <button onclick="nextPage(5)">Abhi toh age bhi hai jannu...</button>
+        </div>
+    </div>
+
+    <!-- Page 5: The Promise -->
+    <div id="page5" class="page">
+        <div class="card">
+            <h1>🤝 My Promise</h1>
+            <p>13 May ko ye wada karta hoon ki main hamesha tera saath nibhaunga. Me sirf aur sirf tera hi rahunga.</p>
+            <button onclick="nextPage(6)">Ek Last Baat... 💍</button>
+        </div>
+    </div>
+
+    <!-- Page 6: Proposal -->
+    <div id="page6" class="page">
+        <div class="card">
+            <h1>☕ Date Proposal</h1>
+            <p>Kya aap 13 May ko mere saath date par chalogi? (No ka option hi nahi h! 😉)</p>
+            <div style="height: 100px; position: relative; margin-top: 20px;">
+                <button onclick="handleYes()">YES! 😍</button>
+                <button id="noBtn" onclick="moveNo()" onmouseover="moveNo()">NO 😜</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 7: Final -->
+    <div id="page7" class="page">
+        <div class="card">
+            <h1>💖 Love You Forever!</h1>
+            <p>I am always yours! <br> 13 May will be the best day of my life. <br> Can't wait my love! 🥰</p>
+            <div style="font-size: 3rem;">🌹💋✨</div>
+        </div>
+    </div>
+
+    <script>
+        const reasons = [
+            "aapki pyari si smile", "the way you care", "Jis tarah aap mere bina batae hi sab smaj jate ho", "aapka behaviour", "aapki pyari aake", 
+            "aapko mere liye fikar karna", "aapka mere se pyar karna", "aapka mujhe 'mera baccha' bolna", "aapka awaj", "Mere bure waqt me mera sabse bada support banna",
+            "Tu jaisi bhi hai, perfect hai", "Tera mujhe har baat batana", "Tera mujh par bharosa", "aapka muje tane marna", "aapke way of expressing",
+            "aapka mere lame jokes par hasna", "Tera mere liye time nikalna", "Tera har pal saath dena", "Tera mujhe special feel karana", "Tera gussa",
+            "Tera mujhe daantna", "aapka mujhe “main hoon na” kehna", "Teri sacchai", "Tera cutie chehra", "being my everything",
+            "Tera mujhe hamesha motivate karna", "aapke bal", "Teri baatein", "Tera mere liye rona", "Tera mujhe hasana",
+            "mere nakhre uthana", "You forgive me quickly.", "Tera mujhe samajhna", "Tera mera bond", "Tera hamesha saath rehna",
+            "Teri caring nature", "Tera pyaar karne ka tarika", "Tera mujhe miss karna", "Tera mere sapno mein aana", "Tera haath pakadna",
+            "Tera mere liye special hona", "You know how to calm me down when I’m sad", "Tera meri izzat karna", "Teri har choti khushi", "You are beautiful, sexy and attractive",
+            "Tera mujh par haq jatana", "Tera mujhe complete karna", "Tera mera future", "Tera mujhse milne ki zid karna", "Kyunki tu sirf MERI hai!"
+        ];
+
+        let musicStarted = false;
+
+        function tryPlayMusic() {
+            const music = document.getElementById('bgMusic');
+            if (!musicStarted) {
+                music.play().then(() => {
+                    musicStarted = true;
+                }).catch(e => console.log("Still waiting for interaction"));
+            }
+        }
+
+        function checkPass() {
+            const music = document.getElementById('bgMusic');
+            if(document.getElementById('passInput').value === "120311") {
+                music.volume = 1.0;
+                music.play().then(() => { musicStarted = true; }).catch(e => console.log("Blocked"));
+                
+                nextPage(2); 
+                startTypewriter();
+                loadReasons();
+            } else { alert("Wrong Code! Yaad karo..."); }
+        }
+
+        function spawnHeart(e) {
+            const h = document.createElement("div");
+            h.innerHTML = "❤️"; h.className = "cursor-heart";
+            const x = e.pageX || (e.touches ? e.touches[0].pageX : 0);
+            const y = e.pageY || (e.touches ? e.touches[0].pageY : 0);
+            h.style.left = x + "px"; h.style.top = y + "px";
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 1200);
+        }
+
+        function loadReasons() {
+            const container = document.getElementById('reasonsContainer');
+            if(container.innerHTML === "") {
+                reasons.forEach((r, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'list-item';
+                    div.innerHTML = `${index + 1}. ${r}`;
+                    container.appendChild(div);
+                });
+            }
+        }
+
+        function nextPage(n) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + n).classList.add('active');
+        }
+
+        function startTypewriter() {
+            const text = "Jab se tum meri life mein aayi ho, sab badal gaya hai. Aaj 13 May ko main ye dil se kehna chahta hoon ki main hamesha hamesha ke liye sirf tera rahoonga. You are my home, my peace, and my everything!";
+            let i = 0; const el = document.getElementById("typewriter");
+            el.innerHTML = "";
+            function type() {
+                if (i < text.length) { el.innerHTML += text.charAt(i); i++; setTimeout(type, 50); }
+                else { document.getElementById("nextBtn2").style.display = "inline-block"; }
+            }
+            type();
+        }
+
+        function moveNo() {
+            const b = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.position = 'fixed';
+        }
+
+        function handleYes() {
+            for(let i=0; i<30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '💖'; heart.className = 'cursor-heart';
+                    heart.style.left = Math.random() * 100 + 'vw'; heart.style.top = Math.random() * 100 + 'vh';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 1500);
+                }, i * 50);
+            }
+            setTimeout(() => nextPage(7), 500);
+        }
+    </script>
+</body>
+</html>
